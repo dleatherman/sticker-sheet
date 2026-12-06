@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>sticker-sheet demo: custom stickers</title>
+	<link rel="stylesheet" href="public/demo.css">
+	<script type="module" src="sticker-sheet.js"></script>
+	<style>
+		sticker-sheet {
+			--sticker-size: 72px;
+			--sticker-accent: #6b4fbb;
+		}
+	</style>
+</head>
+<body>
+	<header>
+		<strong>sticker-sheet</strong>
+		<a href="demo.html">Page one</a>
+		<a href="demo-2.html" aria-current="page">Page two (custom stickers)</a>
+	</header>
+	<main>
+		<h1>Custom stickers</h1>
+		<p>This page passes its own stickers in as children: an <code>&lt;img&gt;</code>, an inline <code>&lt;svg&gt;</code> and an emoji in a <code>&lt;span&gt;</code>. The <code>include-defaults</code> attribute keeps the built-in Font Awesome stickers too.</p>
+		<p>Sticker mode carries over from page one, but the stickers don't: each URL keeps its own.</p>
+		<figure>
+			<div class="photo" role="img" aria-label="A colorful gradient"></div>
+			<figcaption>Another fine surface.</figcaption>
+		</figure>
+		<p>Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
+	</main>
+
+	<sticker-sheet storage-key="sticker-demo" include-defaults>
+		<img data-sticker="bolt" src="public/bolt.svg" alt="Lightning bolt">
+		<svg data-sticker="smile" data-label="Smiley" viewBox="0 0 100 100">
+			<circle cx="50" cy="50" r="46" fill="#ffd93d"/>
+			<circle cx="35" cy="40" r="6" fill="#222"/>
+			<circle cx="65" cy="40" r="6" fill="#222"/>
+			<path d="M30 60q20 20 40 0" fill="none" stroke="#222" stroke-width="6" stroke-linecap="round"/>
+		</svg>
+		<span data-sticker="party" data-label="Party popper" style="font-size: 80cqh; line-height: 1; text-align: center;">🎉</span>
+	</sticker-sheet>
+</body>
+</html>

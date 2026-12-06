@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>sticker-sheet demo</title>
+	<link rel="stylesheet" href="public/demo.css">
+	<script type="module" src="sticker-sheet.js"></script>
+</head>
+<body>
+	<header>
+		<strong>sticker-sheet</strong>
+		<a href="demo.html" aria-current="page">Page one</a>
+		<a href="demo-2.html">Page two (custom stickers)</a>
+	</header>
+	<main>
+		<h1 id="title">Put a sticker on it</h1>
+		<p>Press <strong>Stickers</strong> in the bottom-right corner to turn on sticker mode. Click a sticker to drop it in the middle of the screen, or drag it straight onto the page. Drag placed stickers anywhere; drop one back on the tray to remove it.</p>
+		<p>Stickers are saved for this URL only, and they pin themselves to the content under them. Resize the window and they'll stay on the same words. Press <code>Esc</code> to leave sticker mode.</p>
+		<figure>
+			<div class="photo" role="img" aria-label="A colorful gradient"></div>
+			<figcaption>A perfectly good surface for stickers.</figcaption>
+		</figure>
+		<h2>Keyboard</h2>
+		<p>Tab to a sticker, then move it with the arrow keys (hold Shift for bigger steps). Delete or Backspace removes it.</p>
+		<div class="cards">
+			<div class="card"><h3>Lorem</h3><p>Ipsum dolor sit amet, consectetur adipiscing elit.</p></div>
+			<div class="card"><h3>Sed do</h3><p>Eiusmod tempor incididunt ut labore et dolore.</p></div>
+			<div class="card"><h3>Ut enim</h3><p>Ad minim veniam, quis nostrud exercitation.</p></div>
+		</div>
+		<p>Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
+	</main>
+
+	<sticker-sheet storage-key="sticker-demo"></sticker-sheet>
+</body>
+</html>

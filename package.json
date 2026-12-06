@@ -1,0 +1,12 @@
+{
+	"name": "@dleatherman/sticker-sheet",
+	"version": "1.0.0",
+	"description": "A zero-dependency Web Component that lets visitors drop draggable stickers on any page of a static site, saved per URL",
+	"main": "sticker-sheet.js",
+	"scripts": {
+		"start": "npx http-server ."
+	},
+	"keywords": ["web-component", "custom-element", "stickers"],
+	"author": "Dan Leatherman",
+	"license": "MIT"
+}
