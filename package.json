@@ -7,6 +7,14 @@
 		"start": "npx http-server ."
 	},
 	"keywords": ["web-component", "custom-element", "stickers"],
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/dleatherman/sticker-sheet.git"
+	},
+	"bugs": {
+		"url": "https://github.com/dleatherman/sticker-sheet/issues"
+	},
+	"homepage": "https://github.com/dleatherman/sticker-sheet#readme",
 	"author": "Dan Leatherman",
 	"license": "MIT"
 }
