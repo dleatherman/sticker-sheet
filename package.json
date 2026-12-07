@@ -1,6 +1,6 @@
 {
 	"name": "@dleatherman/sticker-sheet",
-	"version": "1.0.1",
+	"version": "1.0.2",
 	"description": "A zero-dependency Web Component that lets visitors drop draggable stickers on any page of a static site, saved per URL",
 	"main": "sticker-sheet.js",
 	"files": [
