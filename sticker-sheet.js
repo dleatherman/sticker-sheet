@@ -4,6 +4,7 @@ class StickerSheet extends HTMLElement {
 	static attrs = {
 		active: "active",
 		includeDefaults: "include-defaults",
+		minimized: "minimized",
 		storageKey: "storage-key",
 	};
 
@@ -25,6 +26,11 @@ class StickerSheet extends HTMLElement {
 		lemon: `<svg viewBox="0 0 448 512" aria-hidden="true" style="color: #e9c400"><path fill="#fff" d="M448 96c0-35.3-28.7-64-64-64-6.6 0-13 1-19 2.9-22.5 7-48.1 14.9-71 9-75.2-19.1-156.4 11-213.7 68.3S-7.2 250.8 11.9 326c5.8 22.9-2 48.4-9 71-1.9 6-2.9 12.4-2.9 19 0 35.3 28.7 64 64 64 6.6 0 13-1 19.1-2.9 22.5-7 48.1-14.9 71-9 75.2 19.1 156.4-11 213.7-68.3S455.2 261.2 436.1 186c-5.8-22.9 2-48.4 9-71 1.9-6 2.9-12.4 2.9-19.1zM222.7 143c-52 15.2-96.5 59.7-111.7 111.7-3.7 12.7-17.1 20-29.8 16.3S61.2 254 65 241.3c19.8-67.7 76.6-124.5 144.3-144.3 12.7-3.7 26.1 3.6 29.8 16.3s-3.6 26.1-16.3 29.8z"/><path fill="currentColor" d="M368 80c-3.2 0-6.2 .4-8.9 1.3-19.1 5.5-46.1 10.7-74.3 3.3-57.4-14.9-124.6 7.4-174.7 57.5S37.7 259.4 52.6 316.8c7.3 28.2 2.2 55.2-3.3 74.3-.8 2.8-1.3 5.8-1.3 8.9 0 17.7 14.3 32 32 32 3.2 0 6.2-.4 8.9-1.3 19.1-5.5 46.1-10.7 74.3-3.3 57.4 14.9 124.6-7.4 174.7-57.5s72.4-117.3 57.5-174.7c-7.3-28.2-2.2-55.2 3.3-74.3 .8-2.8 1.3-5.8 1.3-8.9 0-17.7-14.3-32-32-32zm0-48c44.2 0 80 35.8 80 80 0 7.7-1.1 15.2-3.1 22.3-4.6 15.8-7.1 32.9-3 48.9 20.1 77.6-10.9 161.5-70 220.7s-143.1 90.2-220.7 70c-16-4.1-33-1.6-48.9 3-7.1 2-14.6 3.1-22.3 3.1-44.2 0-80-35.8-80-80 0-7.7 1.1-15.2 3.1-22.3 4.6-15.8 7.1-32.9 3-48.9-20.1-77.6 10.9-161.5 70-220.7S219.3 18 296.8 38.1c16 4.1 33 1.6 48.9-3 7.1-2 14.6-3.1 22.3-3.1zM246.7 167c-52 15.2-96.5 59.7-111.7 111.7-3.7 12.7-17.1 20-29.8 16.3S85.2 278 89 265.3c19.8-67.7 76.6-124.5 144.3-144.3 12.7-3.7 26.1 3.6 29.8 16.3s-3.6 26.1-16.3 29.8z"/></svg>`,
 		"paper-plane": `<svg viewBox="0 0 576 512" aria-hidden="true" style="color: #2ec4b6"><path fill="#fff" d="M536.4-26.3c9.8-3.5 20.6-1 28 6.3s9.8 18.2 6.3 28l-178 496.9c-5 13.9-18.1 23.1-32.8 23.1-14.2 0-27-8.6-32.3-21.7l-64.2-158c-4.5-11-2.5-23.6 5.2-32.6l94.5-112.4c5.1-6.1 4.7-15-.9-20.6s-14.6-6-20.6-.9L229.2 276.1c-9.1 7.6-21.6 9.6-32.6 5.2L38.1 216.8c-13.1-5.3-21.7-18.1-21.7-32.3 0-14.7 9.2-27.8 23.1-32.8l496.9-178z"/><path fill="currentColor" d="M290.5 287.7L491.4 86.9 359 456.3 290.5 287.7zM457.4 53L256.6 253.8 88 185.3 457.4 53zM38.1 216.8l205.8 83.6 83.6 205.8c5.3 13.1 18.1 21.7 32.3 21.7 14.7 0 27.8-9.2 32.8-23.1L570.6 8c3.5-9.8 1-20.6-6.3-28s-18.2-9.8-28-6.3L39.4 151.7c-13.9 5-23.1 18.1-23.1 32.8 0 14.2 8.6 27 21.7 32.3z"/></svg>`,
 	};
+
+	// Font Awesome Free 7.3.1 "trash-can" (regular), same license and credit as the defaults above.
+	static trash = `<svg viewBox="0 0 448 512" aria-hidden="true"><path fill="currentColor" d="M166.2-16c-13.3 0-25.3 8.3-30 20.8L120 48 24 48C10.7 48 0 58.7 0 72S10.7 96 24 96l400 0c13.3 0 24-10.7 24-24s-10.7-24-24-24l-96 0-16.2-43.2C307.1-7.7 295.2-16 281.8-16L166.2-16zM32 144l0 304c0 35.3 28.7 64 64 64l256 0c35.3 0 64-28.7 64-64l0-304-48 0 0 304c0 8.8-7.2 16-16 16L96 464c-8.8 0-16-7.2-16-16l0-304-48 0zm160 72c0-13.3-10.7-24-24-24s-24 10.7-24 24l0 176c0 13.3 10.7 24 24 24s24-10.7 24-24l0-176zm112 0c0-13.3-10.7-24-24-24s-24 10.7-24 24l0 176c0 13.3 10.7 24 24 24s24-10.7 24-24l0-176z"/></svg>`;
+
+	static chevron = `<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>`;
 
 	static icon = `<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15.5 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h9.5L21 14.5V5a2 2 0 0 0-2-2z"/><path d="M15 21v-4a2 2 0 0 1 2-2h4"/></svg>`;
 
@@ -53,12 +59,16 @@ class StickerSheet extends HTMLElement {
 	left: 0;
 	width: 0;
 	height: 0;
+	/* Width is set to the page width in layout(), so a sticker can never make the page scroll sideways. */
+	overflow-x: clip;
 	z-index: 0; /* Keeps sticker stacking below the tray and toggle. */
 	pointer-events: none;
 }
 
 :host(:not([active])) .layer,
-:host(:not([active])) .tray {
+:host(:not([active])) .tray,
+:host(:not([active])) .collapse,
+:host([minimized]) .tray {
 	display: none;
 }
 
@@ -130,11 +140,40 @@ button {
 	user-select: none;
 }
 
-.toggle {
+.controls {
 	position: fixed;
 	z-index: 1;
 	right: 16px;
 	bottom: 16px;
+	display: flex;
+	align-items: center;
+	gap: 8px;
+}
+
+.collapse {
+	display: grid;
+	place-items: center;
+	width: 40px;
+	height: 40px;
+	padding: 0;
+	border: 2px solid var(--_accent);
+	border-radius: 50%;
+	background: var(--_accent-fg);
+	color: var(--_accent);
+	box-shadow: 0 2px 8px rgb(0 0 0 / .2);
+}
+
+.collapse svg {
+	width: 18px;
+	height: 18px;
+	transition: transform .15s ease;
+}
+
+.collapse[aria-expanded="false"] svg {
+	transform: rotate(180deg);
+}
+
+.toggle {
 	display: flex;
 	align-items: center;
 	gap: 6px;
@@ -159,6 +198,7 @@ button {
 }
 
 .toggle:focus-visible,
+.collapse:focus-visible,
 .option:focus-visible,
 .clear:focus-visible {
 	outline: 2px solid var(--_accent);
@@ -173,7 +213,9 @@ button {
 	display: flex;
 	flex-direction: column;
 	gap: 8px;
-	max-width: min(calc(100vw - 32px), 360px);
+	width: max-content;
+	max-width: calc(100vw - 32px);
+	max-height: calc(100dvh - 104px);
 	padding: 12px;
 	border: 2px solid transparent;
 	border-radius: 16px;
@@ -184,15 +226,22 @@ button {
 }
 
 .options {
+	--_cols: 6;
+	--_option: 52px;
+	--_gap: 8px;
 	display: flex;
 	flex-wrap: wrap;
-	gap: 8px;
+	gap: var(--_gap);
+	max-width: calc(var(--_cols) * var(--_option) + (var(--_cols) - 1) * var(--_gap));
+	min-height: 0;
+	overflow-y: auto;
 }
 
 .option {
-	width: 52px;
-	height: 52px;
-	padding: 6px;
+	flex: none;
+	width: var(--_option);
+	height: var(--_option);
+	padding: calc(var(--_option) / 9);
 	border: 0;
 	border-radius: 10px;
 	background: #f1f1f1;
@@ -208,6 +257,9 @@ button {
 }
 
 .footer {
+	/* Takes the options' width instead of widening the tray. */
+	width: 0;
+	min-width: 100%;
 	display: flex;
 	align-items: center;
 	justify-content: space-between;
@@ -216,7 +268,13 @@ button {
 	color: #666;
 }
 
+.help {
+	line-height: 1.35;
+}
+
 .clear {
+	flex: none;
+	white-space: nowrap;
 	padding: 4px 8px;
 	border: 1px solid #ccc;
 	border-radius: 6px;
@@ -224,16 +282,35 @@ button {
 	font-size: 12px;
 }
 
-.trash-hint {
+/* Covers the tray while a sticker is dragged, to show it's a drop target for removing. */
+.trash {
+	position: absolute;
+	inset: 0;
 	display: none;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+	color: #666;
+	font-size: 13px;
+	font-weight: 600;
+	pointer-events: none;
 }
 
-.tray.dragging .trash-hint {
-	display: inline;
+.trash svg {
+	width: 36px;
+	height: 42px;
+	transition: transform .15s ease;
 }
 
-.tray.dragging .help {
-	display: none;
+.tray.dragging .trash {
+	display: flex;
+}
+
+/* Only the trash shows while dragging; hidden rather than removed so the tray keeps its size. */
+.tray.dragging .options,
+.tray.dragging .footer {
+	visibility: hidden;
 }
 
 .tray.over {
@@ -241,15 +318,37 @@ button {
 	background: rgb(255 236 236 / .97);
 }
 
+.tray.over .trash {
+	color: #e5484d;
+}
+
+.tray.over .trash svg {
+	transform: scale(1.15) rotate(-8deg);
+}
+
+@media (max-width: 480px) {
+	.options {
+		--_cols: 4;
+		--_option: 44px;
+		--_gap: 6px;
+	}
+
+	.tray {
+		padding: 10px;
+	}
+}
+
 @media (prefers-reduced-motion: reduce) {
-	.sticker {
+	.sticker,
+	.collapse svg,
+	.trash svg {
 		transition: none;
 	}
 }
 `;
 
 	static get observedAttributes() {
-		return [StickerSheet.attrs.active];
+		return [StickerSheet.attrs.active, StickerSheet.attrs.minimized];
 	}
 
 	// Build a selector that finds `el` again on a later visit.
@@ -294,6 +393,14 @@ button {
 		this.toggleAttribute(StickerSheet.attrs.active, Boolean(value));
 	}
 
+	get minimized() {
+		return this.hasAttribute(StickerSheet.attrs.minimized);
+	}
+
+	set minimized(value) {
+		this.toggleAttribute(StickerSheet.attrs.minimized, Boolean(value));
+	}
+
 	get stickers() {
 		return this.#stickers.map((s) => ({ ...s }));
 	}
@@ -304,6 +411,10 @@ button {
 
 	get #modeKey() {
 		return `${this.storageKey}:mode`;
+	}
+
+	get #trayKey() {
+		return `${this.storageKey}:tray`;
 	}
 
 	connectedCallback() {
@@ -325,9 +436,12 @@ button {
 
 		const storedMode = this.#read(this.#modeKey);
 		if (storedMode !== null) this.active = storedMode === "on";
+		const storedTray = this.#read(this.#trayKey);
+		if (storedTray !== null) this.minimized = storedTray === "min";
 
 		this.#ready = true;
 		this.#applyMode(false);
+		this.#applyMinimized(false);
 
 		window.addEventListener("resize", this.#queueLayout);
 		window.addEventListener("scroll", this.#queueLayout, { passive: true });
@@ -355,6 +469,9 @@ button {
 		if (name === StickerSheet.attrs.active && (oldValue === null) !== (newValue === null)) {
 			this.#applyMode(true);
 		}
+		if (name === StickerSheet.attrs.minimized && (oldValue === null) !== (newValue === null)) {
+			this.#applyMinimized(true);
+		}
 	}
 
 	/* Setup */
@@ -364,22 +481,27 @@ button {
 		root.innerHTML = `
 <style>${StickerSheet.style}</style>
 <div class="layer" part="layer" role="group" aria-label="Placed stickers"></div>
-<div class="tray" part="tray" role="toolbar" aria-label="Stickers">
+<div class="tray" part="tray" id="tray" role="toolbar" aria-label="Stickers">
 	<div class="options"></div>
 	<div class="footer">
-		<span class="help">Click or drag a sticker onto the page</span>
-		<span class="trash-hint">Drop here to remove</span>
+		<span class="help">Click or drag<br>onto the page</span>
 		<button class="clear" type="button">Clear page</button>
 	</div>
+	<div class="trash" aria-hidden="true">${StickerSheet.trash}<span>Drop to remove</span></div>
 </div>
-<button class="toggle" part="toggle" type="button" aria-pressed="false">${StickerSheet.icon}<span>Stickers</span></button>`;
+<div class="controls">
+	<button class="collapse" part="collapse" type="button" aria-controls="tray" aria-expanded="true" aria-label="Hide sticker tray" title="Hide sticker tray">${StickerSheet.chevron}</button>
+	<button class="toggle" part="toggle" type="button" aria-pressed="false">${StickerSheet.icon}<span>Stickers</span></button>
+</div>`;
 
 		this.layer = root.querySelector(".layer");
 		this.tray = root.querySelector(".tray");
 		this.optionsEl = root.querySelector(".options");
 		this.toggleButton = root.querySelector(".toggle");
+		this.collapseButton = root.querySelector(".collapse");
 
 		this.toggleButton.addEventListener("click", () => (this.active = !this.active));
+		this.collapseButton.addEventListener("click", () => (this.minimized = !this.minimized));
 		root.querySelector(".clear").addEventListener("click", () => this.clear(true));
 		this.optionsEl.addEventListener("click", this.#onOptionClick);
 		this.optionsEl.addEventListener("pointerdown", this.#onOptionPointerdown);
@@ -460,6 +582,19 @@ button {
 		}
 	}
 
+	#applyMinimized(persist) {
+		if (!this.#ready) return;
+		const minimized = this.minimized;
+		const label = minimized ? "Show sticker tray" : "Hide sticker tray";
+		this.collapseButton.setAttribute("aria-expanded", String(!minimized));
+		this.collapseButton.setAttribute("aria-label", label);
+		this.collapseButton.title = label;
+		if (persist) this.#write(this.#trayKey, minimized ? "min" : "open");
+		if (minimized && this.tray.contains(this.shadowRoot.activeElement)) {
+			this.collapseButton.focus();
+		}
+	}
+
 	/* Storage */
 
 	#read(key) {
@@ -498,6 +633,7 @@ button {
 	#onStorage = (e) => {
 		if (e.key === this.#pageKey) this.#load();
 		if (e.key === this.#modeKey && e.newValue) this.active = e.newValue === "on";
+		if (e.key === this.#trayKey && e.newValue) this.minimized = e.newValue === "min";
 	};
 
 	/* Stickers */
@@ -537,11 +673,10 @@ button {
 	add(type, clientX = window.innerWidth / 2, clientY = window.innerHeight / 2) {
 		if (!this.#options.has(type)) return null;
 		const record = this.#newRecord(type);
-		this.#anchor(record, clientX, clientY);
 		this.#stickers.push(record);
 		const el = this.#createStickerEl(record);
 		el.style.zIndex = ++this.#z;
-		this.#position(el, record);
+		this.#anchor(record, this.#place(el, clientX, clientY), clientY);
 		this.#save();
 		return el;
 	}
@@ -620,14 +755,28 @@ button {
 		this.#place(el, x, y, layerRect);
 	}
 
+	// Keep a sticker's center far enough from the page's left and right edges that all of it stays on the page.
+	#clampX(el, clientX) {
+		const half = el.offsetWidth * 0.62; // Half the width, plus room for the tilt.
+		const left = -window.scrollX;
+		const right = document.documentElement.clientWidth - window.scrollX;
+		if (right - left < half * 2) return (left + right) / 2;
+		return Math.min(Math.max(clientX, left + half), right - half);
+	}
+
 	#place(el, clientX, clientY, layerRect = this.layer.getBoundingClientRect()) {
-		el.style.left = `${clientX - layerRect.left}px`;
+		const x = this.#clampX(el, clientX);
+		el.style.left = `${x - layerRect.left}px`;
 		el.style.top = `${clientY - layerRect.top}px`;
+		return x;
 	}
 
 	#layout() {
 		if (!this.active || !this.#ready) return;
-		const layerRect = this.layer.getBoundingClientRect();
+		let layerRect = this.layer.getBoundingClientRect();
+		const pageWidth = document.documentElement.clientWidth - (layerRect.left + window.scrollX);
+		this.layer.style.width = `${Math.max(0, pageWidth)}px`;
+		layerRect = this.layer.getBoundingClientRect();
 		for (const record of this.#stickers) {
 			if (this.#drag?.uid === record.uid) continue;
 			const el = this.#elements.get(record.uid);
@@ -647,6 +796,7 @@ button {
 	/* Dragging */
 
 	#overTray(clientX, clientY) {
+		if (this.minimized) return false;
 		const r = this.tray.getBoundingClientRect();
 		return clientX >= r.left && clientX <= r.right && clientY >= r.top && clientY <= r.bottom;
 	}
@@ -741,7 +891,7 @@ button {
 				drag.el.remove();
 				this.#elements.delete(drag.uid);
 			} else {
-				this.#anchor(drag.record, e.clientX - drag.dx, e.clientY - drag.dy);
+				this.#anchor(drag.record, this.#place(drag.el, e.clientX - drag.dx, e.clientY - drag.dy), e.clientY - drag.dy);
 				this.#stickers.push(drag.record);
 				this.#save();
 				drag.el.focus({ preventScroll: true });
@@ -757,7 +907,7 @@ button {
 			return;
 		}
 		if (Math.hypot(e.clientX - drag.startX, e.clientY - drag.startY) < 2) return;
-		this.#anchor(drag.record, e.clientX - drag.dx, e.clientY - drag.dy);
+		this.#anchor(drag.record, this.#place(drag.el, e.clientX - drag.dx, e.clientY - drag.dy), e.clientY - drag.dy);
 		this.#save();
 	};
 
@@ -799,10 +949,9 @@ button {
 		e.preventDefault();
 
 		const { x, y } = this.#center(record);
-		const nx = x + move[0];
 		const ny = y + move[1];
+		const nx = this.#place(el, x + move[0], ny);
 		this.#anchor(record, nx, ny, this.#anchorElement(record));
-		this.#place(el, nx, ny);
 		el.style.zIndex = ++this.#z;
 		this.#save();
 	};
