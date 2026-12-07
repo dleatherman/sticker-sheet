@@ -7,12 +7,38 @@ A zero-dependency Web Component that adds a **sticker mode** to any static site.
 - Stickers show only while sticker mode is on.
 - Works with mouse, touch (Pointer Events) and keyboard.
 
-## Usage
+## Install
 
-Add the script and put one `<sticker-sheet>` directly inside `<body>` on every page:
+### From a CDN
+
+No build step needed. Add this to your pages:
 
 ```html
-<script type="module" src="sticker-sheet.js"></script>
+<script type="module" src="https://cdn.jsdelivr.net/npm/@dleatherman/sticker-sheet@1/sticker-sheet.js"></script>
+```
+
+`@1` gets the latest 1.x release. Use an exact version, such as `@1.0.0`, to pin it. The file is also on unpkg at `https://unpkg.com/@dleatherman/sticker-sheet@1/sticker-sheet.js`.
+
+### From npm
+
+```sh
+npm install @dleatherman/sticker-sheet
+```
+
+Then import it once from your own JavaScript. Importing it registers the `<sticker-sheet>` element:
+
+```js
+import "@dleatherman/sticker-sheet";
+```
+
+Or copy `node_modules/@dleatherman/sticker-sheet/sticker-sheet.js` into your site and load it with a `<script type="module">` tag.
+
+## Usage
+
+Load the script, then put one `<sticker-sheet>` directly inside `<body>` on every page:
+
+```html
+<script type="module" src="https://cdn.jsdelivr.net/npm/@dleatherman/sticker-sheet@1/sticker-sheet.js"></script>
 
 <sticker-sheet storage-key="my-site"></sticker-sheet>
 ```
